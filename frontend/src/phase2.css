@@ -1,0 +1,390 @@
+.counter {
+  margin-left: auto;
+  font-size: 13px;
+  gap: 8px;
+  color: var(--sub);
+  font-weight: 450;
+}
+.counter strong,
+.counter svg,
+.good,
+.connections .good,
+.savings .price-link,
+.connections .preset {
+  color: var(--mint);
+}
+.counter strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+aside .search {
+  margin-bottom: 0;
+}
+aside .savings-link {
+  margin: 0 0 22px;
+}
+.stats-modal {
+  width: min(570px, 94vw);
+}
+.setup-modal {
+  width: min(450px, 94vw);
+}
+.connections,
+.savings {
+  font-size: 14px;
+}
+.connections .switch button {
+  flex: 1;
+}
+.connections button:disabled {
+  opacity: 0.5;
+}
+.connections input,
+.connections select {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  background: var(--side);
+  border: 1px solid var(--edge);
+  padding: 11px 12px;
+  color: var(--text);
+  border-radius: 10px;
+  margin: 7px 0 0;
+  font-size: 14px;
+  font-weight: 420;
+}
+.connections select option {
+  background: var(--panel);
+}
+.connections label {
+  display: block;
+  font-weight: 550;
+  font-size: 13px;
+  margin-top: 18px;
+  flex: 1;
+  min-width: 0;
+}
+.connections small,
+.savings small {
+  display: block;
+  font-weight: 420;
+  line-height: 1.5;
+  font-size: 13px;
+  margin-top: 8px;
+}
+.connections small.flex {
+  display: flex;
+}
+.connections small svg {
+  width: 14px;
+}
+.connection-status,
+.pricing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 21px 0 10px;
+  min-height: 30px;
+}
+.connection-status span {
+  margin-left: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.connection-status .good {
+  color: var(--mint);
+}
+.connection-status button,
+.connections .preset,
+.price-link {
+  font-size: 13px;
+  padding: 6px 0;
+}
+.connection-status button:hover,
+.connections .preset:hover,
+.price-link:hover {
+  background: transparent !important;
+  text-decoration: underline;
+}
+.pricing {
+  margin: 20px 0 -5px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.pricing small,
+.setup-box small {
+  margin: 0;
+}
+.connections .preset {
+  margin-top: 5px;
+  font-weight: 500;
+}
+.connections .bad {
+  color: #ffada9;
+}
+.light .connections .bad {
+  color: #992120;
+}
+.setup-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 15px;
+  background: var(--side);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  margin: 10px 0;
+}
+.setup-box button {
+  border: 1px solid var(--edge);
+  font-size: 13px;
+  padding: 9px 12px;
+  background: var(--panel);
+}
+.setup-box a {
+  color: var(--mint);
+  text-decoration: underline;
+}
+progress {
+  width: 100%;
+  height: 7px;
+  accent-color: var(--mint);
+}
+.save-row {
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+  margin-top: 21px;
+}
+.save-row button {
+  font-size: 13px;
+}
+.period {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -10px;
+}
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0 8px;
+}
+.metrics-grid > div {
+  background: var(--side);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 15px;
+}
+.metrics-grid small {
+  margin: 0;
+}
+.metrics-grid strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 570;
+  letter-spacing: -0.04em;
+  margin-top: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.metrics-grid > div:first-child {
+  background: var(--wash);
+  border-color: transparent;
+  color: var(--mint);
+}
+.metrics-grid > div:first-child small {
+  color: inherit;
+}
+.trend-head {
+  margin: 20px 0 10px;
+}
+.trend-head button {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+.empty-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--edge);
+  border-radius: 14px;
+  padding: 24px 0;
+}
+.empty-chart svg {
+  color: var(--mint);
+  margin-bottom: 10px;
+  width: 24px;
+  height: 24px;
+}
+.empty-chart small {
+  margin-top: 4px;
+}
+.bars {
+  display: flex;
+  gap: 4px;
+}
+.bars button {
+  padding: 8px 0;
+  flex: 1;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 12px;
+  min-width: 0;
+}
+.bars button[aria-pressed="true"] {
+  background: var(--hover);
+  color: var(--text);
+}
+.bars span {
+  width: 100%;
+  height: 95px;
+  position: relative;
+}
+.bars span:before {
+  position: absolute;
+  bottom: var(--axis);
+  height: 1px;
+  content: "";
+  width: 100%;
+  left: 0;
+  background: var(--edge);
+}
+.bars i {
+  position: absolute;
+  background: var(--mint);
+  width: 50%;
+  left: 25%;
+  border-radius: 4px;
+}
+.savings details {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.savings summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 500;
+}
+.error {
+  flex-wrap: wrap;
+}
+.error span {
+  flex: 1;
+  min-width: 140px;
+}
+@media (max-width: 760px) {
+  .counter span,
+  .title {
+    display: none;
+  }
+  .counter {
+    padding: 6px;
+    gap: 4px;
+    font-size: 12px;
+    margin: 0 auto;
+  }
+  .counter strong {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .counter svg {
+    width: 16px;
+  }
+  .connections input,
+  .connections select {
+    font-size: 16px;
+  }
+  .metrics-grid strong {
+    font-size: clamp(16px, 4.6vw, 22px);
+  }
+  .metrics-grid > div {
+    padding: 11px;
+  }
+  .metrics-grid small {
+    font-size: 12px;
+  }
+  .stats-modal section,
+  .setup-modal section {
+    padding: 18px;
+  }
+  .switch button {
+    padding-inline: 7px;
+  }
+  header {
+    gap: 2px;
+  }
+}
+@media (max-width: 365px) {
+  header .switch svg {
+    display: none;
+  }
+  .save-row button {
+    padding-inline: 8px;
+  }
+}
+.model-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 13px;
+}
+.connections .model-heading label {
+  margin-top: 0;
+}
+.model-heading button {
+  font-size: 12px;
+  padding: 6px;
+  color: var(--mint);
+}
+.model-heading button svg {
+  height: 14px;
+  width: 14px;
+}
+.connections .connection-status {
+  margin: 12px 0 0;
+}
+.connections select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+@media (max-width: 480px) {
+  footer {
+    text-align: center;
+    padding-inline: 12px;
+    line-height: 1.45;
+  }
+}
+.ide-installer {
+  margin-top: 22px;
+  padding: 15px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+}
+.ide-installer-title,
+.ide-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ide-installer-title svg {
+  width: 17px;
+}
+.ide-installer > p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 7px 0 12px;
+}
+.ide-row {
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px solid var(--edge);
+}
+.ide-row button {
+  font-size: 12px;
+}

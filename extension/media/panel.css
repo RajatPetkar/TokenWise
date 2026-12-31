@@ -1,0 +1,338 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  --accent: #64e5bf;
+  --soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --edge: var(--vscode-widget-border, #80808045);
+  --muted: var(--vscode-descriptionForeground);
+  --panel: var(--vscode-editor-background);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  line-height: 1.5;
+  color: var(--vscode-foreground);
+  overflow-wrap: anywhere;
+}
+.vscode-light,
+.vscode-high-contrast-light {
+  --accent: #087259;
+}
+header,
+footer {
+  padding: 10px 12px;
+}
+header {
+  border-bottom: 1px solid var(--edge);
+}
+footer {
+  border-top: 1px solid var(--edge);
+}
+button,
+textarea {
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: 0;
+}
+button {
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 5px 7px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+button:focus-visible,
+textarea:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.bar,
+.modes,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  justify-content: space-between;
+}
+#choose,
+#attachment {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  text-align: left;
+  min-width: 0;
+  color: var(--accent);
+}
+#new {
+  font-size: 17px;
+  padding: 0 5px;
+}
+#web {
+  font-variant-numeric: tabular-nums;
+}
+#dot {
+  background: var(--muted);
+  width: 6px;
+  height: 6px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-right: 6px;
+}
+#dot.online {
+  background: var(--accent);
+}
+#log {
+  flex: 1;
+  overflow: auto;
+  padding: 0 13px;
+  min-height: 90px;
+}
+.hero {
+  padding: clamp(10px, 7vh, 85px) 4px 16px;
+}
+.eyebrow {
+  letter-spacing: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  line-height: 1.22;
+  margin: 9px 0 13px;
+}
+.hero p,
+.hint,
+small {
+  color: var(--muted);
+}
+.hero button {
+  border: 1px solid var(--edge);
+  margin: 3px 5px 3px 0;
+}
+article {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.question,
+.prose {
+  white-space: pre-wrap;
+}
+.question {
+  background: var(--panel);
+  padding: 9px 12px;
+  border-radius: 12px 12px 3px 12px;
+  margin: 8px 0 17px 12px;
+  max-height: 130px;
+  overflow: auto;
+}
+strong {
+  color: var(--accent);
+  font-size: 12px;
+}
+.prose {
+  margin: 7px 0 11px;
+}
+.prose strong,
+article h1,
+article h2,
+article h3 {
+  color: var(--vscode-foreground);
+  font-size: inherit;
+}
+article h1,
+article h2,
+article h3 {
+  margin: 14px 0 6px;
+  font-weight: 650;
+}
+article h3 {
+  font-size: 14px;
+}
+article ul,
+article ol {
+  padding-left: 22px;
+  margin: 7px 0;
+}
+.codebox {
+  position: relative;
+  margin: 12px 0;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--panel) 88%, var(--vscode-foreground) 12%);
+}
+.code-language {
+  display: block;
+  padding: 5px 9px;
+  border-bottom: 1px solid var(--edge);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+.codebox pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding-top: 12px;
+}
+.codebox code {
+  color: var(--vscode-editor-foreground, var(--vscode-foreground));
+}
+.syntax-keyword { color: #c792ea; }
+.syntax-string { color: #ecc48d; }
+.syntax-number { color: #f78c6c; }
+.syntax-comment { color: #8292a2; font-style: italic; }
+.syntax-type { color: #82aaff; }
+.vscode-light .syntax-keyword,
+.vscode-high-contrast-light .syntax-keyword { color: #7b3fb2; }
+.vscode-light .syntax-string,
+.vscode-high-contrast-light .syntax-string { color: #956000; }
+.vscode-light .syntax-number,
+.vscode-high-contrast-light .syntax-number { color: #b03a1e; }
+.vscode-light .syntax-comment,
+.vscode-high-contrast-light .syntax-comment { color: #68757e; }
+.vscode-light .syntax-type,
+.vscode-high-contrast-light .syntax-type { color: #2f5fa5; }
+.codebox .codecopy {
+  right: 7px;
+  top: 5px;
+}
+.codecopy {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  z-index: 1;
+  background: var(--vscode-editor-background, #191c21);
+  border: 1px solid var(--edge);
+}
+pre,
+.review textarea {
+  font: var(--vscode-editor-font-size, 13px)/1.5
+    var(--vscode-editor-font-family, monospace);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 10px;
+  overflow: auto;
+}
+.actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+small {
+  font-size: 11px;
+}
+.modes,
+.composer {
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--panel);
+  padding: 3px;
+}
+.modes button {
+  flex: 1;
+}
+button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--soft);
+}
+.composer {
+  margin: 8px 0 3px;
+  padding: 7px;
+}
+.composer:focus-within {
+  border-color: var(--accent);
+}
+textarea {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  max-height: 32vh;
+  padding: 6px;
+}
+.composer textarea:focus-visible {
+  outline: none;
+}
+.primary,
+.primary:hover:not(:disabled) {
+  background: var(--accent);
+  font-weight: 600;
+  color: #10251d;
+  padding: 5px 12px;
+}
+.vscode-light .primary,
+.vscode-high-contrast-light .primary {
+  color: white;
+}
+.tools {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+#send {
+  margin-left: auto;
+}
+#attachment {
+  max-width: 100%;
+  background: var(--soft);
+}
+#notice {
+  padding: 8px 13px;
+  background: var(--soft);
+  max-height: 16vh;
+  overflow: auto;
+}
+.error {
+  color: var(--vscode-errorForeground);
+}
+#inline {
+  font-size: 11px;
+  margin-top: 4px;
+}
+#outcomes {
+  display: block;
+  padding-left: 6px;
+}
+dialog {
+  background: var(--panel);
+  color: inherit;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  width: 94%;
+  padding: 15px;
+}
+dialog::backdrop {
+  background: #0007;
+}
+dialog textarea {
+  border: 1px solid var(--edge);
+}
+dialog label {
+  display: block;
+  margin: 12px 0;
+}
+@media (max-height: 410px) {
+  body {
+    overflow: auto;
+  }
+  #log {
+    flex: none;
+  }
+  footer {
+    padding-block: 5px;
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "name": "tokenwise",
+  "displayName": "TokenWise",
+  "version": "0.6.0",
+  "publisher": "tokenwise-local",
+  "description": "Repository-aware chat and local inline suggestions using the TokenWise server.",
+  "private": true,
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "tokenwise.open",
+        "title": "Open Chat",
+        "category": "TokenWise"
+      },
+      {
+        "command": "tokenwise.ask",
+        "title": "Ask About Selection",
+        "category": "TokenWise"
+      },
+      {
+        "command": "tokenwise.explain",
+        "title": "Explain Selection",
+        "category": "TokenWise"
+      },
+      {
+        "command": "tokenwise.fix",
+        "title": "Fix Selection",
+        "category": "TokenWise"
+      },
+      {
+        "command": "tokenwise.newChat",
+        "title": "New Chat",
+        "category": "TokenWise"
+      },
+      {
+        "command": "tokenwise.project",
+        "title": "Link Project",
+        "category": "TokenWise"
+      },
+      {
+        "command": "tokenwise.inline",
+        "title": "Toggle Local Inline Suggestions",
+        "category": "TokenWise"
+      },
+      {
+        "command": "tokenwise.suggest",
+        "title": "Suggest Code Here",
+        "category": "TokenWise"
+      },
+      {
+        "command": "tokenwise.settings",
+        "title": "Open TokenWise Web App",
+        "category": "TokenWise"
+      },
+      {
+        "command": "tokenwise.reject",
+        "title": "Dismiss Suggestion",
+        "category": "TokenWise"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "tokenwise",
+          "title": "TokenWise",
+          "icon": "media/mark.svg"
+        }
+      ]
+    },
+    "views": {
+      "tokenwise": [
+        {
+          "type": "webview",
+          "id": "tokenwise.chat",
+          "name": "Chat"
+        }
+      ]
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "tokenwise.ask",
+          "when": "editorHasSelection && resourceScheme == file",
+          "group": "tokenwise@0"
+        },
+        {
+          "command": "tokenwise.explain",
+          "when": "editorHasSelection && resourceScheme == file",
+          "group": "tokenwise@1"
+        },
+        {
+          "command": "tokenwise.fix",
+          "when": "editorHasSelection && resourceScheme == file",
+          "group": "tokenwise@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "tokenwise.ask",
+        "key": "ctrl+alt+w",
+        "mac": "cmd+alt+w",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "tokenwise.suggest",
+        "key": "ctrl+alt+space",
+        "mac": "cmd+alt+space",
+        "when": "editorTextFocus && !editorReadonly"
+      },
+      {
+        "command": "tokenwise.reject",
+        "key": "escape",
+        "when": "inlineSuggestionVisible && tokenwise.suggestionActive"
+      }
+    ],
+    "configuration": {
+      "title": "TokenWise",
+      "properties": {
+        "tokenwise.port": {
+          "type": "integer",
+          "default": 8000,
+          "minimum": 1024,
+          "maximum": 65535,
+          "scope": "machine",
+          "description": "Local TokenWise server port. The address is always 127.0.0.1."
+        },
+        "tokenwise.inlineSuggestions": {
+          "type": "boolean",
+          "default": false,
+          "scope": "machine",
+          "description": "Suggest code automatically after a pause. Uses local Ollama only."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository --skip-license --out tokenwise.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "1.93.0",
+    "typescript": "^5.9.0",
+    "@vscode/vsce": "^3.6.0"
+  }
+}

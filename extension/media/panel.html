@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src {{origin}}; script-src 'nonce-{{nonce}}';"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="{{media}}/panel.css" />
+    <title>TokenWise</title>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <button id="choose" title="Link a TokenWise project">Project</button
+        ><button id="history">History</button
+        ><button id="new" aria-label="New chat" title="New chat">＋</button>
+      </div>
+      <div class="bar">
+        <button id="web" title="Open TokenWise">
+          <span id="dot"></span><span id="savings">—</span> saved</button
+        ><button id="instructions">Instructions</button>
+      </div>
+    </header>
+    <div id="log" role="log" aria-label="Chat"></div>
+    <div id="notice" role="status" hidden></div>
+    <footer>
+      <div class="modes" role="group" aria-label="Answer mode">
+        <button data-mode="auto">Auto</button
+        ><button data-mode="local">Local</button
+        ><button data-mode="cloud">Cloud</button>
+      </div>
+      <div class="composer">
+        <button id="attachment" hidden title="Remove attached code"></button>
+        <textarea
+          id="prompt"
+          aria-label="Message"
+          placeholder="Ask about your code…"
+          rows="3"
+        ></textarea>
+        <div class="bar tools">
+          <button id="selection">+ Selection</button
+          ><button id="file">+ File</button
+          ><button id="folder">+ Folder</button
+          ><button id="agent" aria-pressed="false" title="Let TokenWise inspect workspace files and propose changes">Agent off</button
+          ><button id="send" class="primary">Send</button>
+        </div>
+      </div>
+      <div class="bar hint">
+        <small id="privacy"></small><button id="preview">Preview</button>
+      </div>
+      <button id="inline" aria-pressed="false">Local inline suggestions</button>
+      <small id="outcomes"></small>
+    </footer>
+    <dialog id="preferences">
+      <form id="rules">
+        <h3>Project instructions</h3>
+        <textarea
+          aria-label="Project instructions"
+          rows="8"
+          maxlength="4000"
+          id="notes"
+          placeholder="Use strict TypeScript. Add tests for new behavior."
+        ></textarea>
+        <label
+          ><input type="checkbox" id="share" /> Include instructions in cloud
+          requests</label
+        >
+        <div class="bar">
+          <button type="button" id="cancel">Cancel</button
+          ><button class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+    <script nonce="{{nonce}}" src="{{media}}/panel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,358 @@
+.training-modal {
+  width: min(800px, 96vw);
+  max-height: 92dvh;
+  scrollbar-width: thin;
+}
+.training-modal section > div:first-child {
+  margin-bottom: 6px;
+}
+.training {
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.training small {
+  display: block;
+  margin: 4px 0;
+  font-size: 12px;
+  color: var(--sub);
+}
+.training button {
+  gap: 6px;
+  padding: 7px 10px;
+}
+.training button:not(.new) {
+  color: var(--mint);
+}
+.training button:disabled {
+  opacity: 0.48;
+}
+.training svg {
+  width: 15px;
+  height: 15px;
+}
+.fit-heading div,
+.fit-line,
+.fit-tabs,
+.fit-filter,
+.fit-controls label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.fit-line {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.fit-heading {
+  color: var(--sub);
+}
+.fit-heading svg {
+  color: var(--mint);
+}
+.fit-heading div {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.fit-tabs {
+  border-bottom: 1px solid var(--edge);
+  margin: 8px 0 16px;
+  gap: 3px;
+}
+.fit-tabs button:not(.new) {
+  color: var(--muted);
+  padding: 9px 12px;
+  border-radius: 6px 6px 0 0;
+  border-bottom: 2px solid transparent;
+}
+.fit-tabs button[aria-pressed="true"]:not(.new) {
+  color: var(--text);
+  border-color: var(--mint);
+}
+.fit-tabs button.fit-active:not(.new) {
+  margin-left: auto;
+  background: var(--wash);
+  color: var(--mint);
+  border-radius: 12px;
+  font-size: 12px;
+  padding: 3px 8px;
+}
+.fit-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.fit-stats div,
+.fit-progress,
+.fit-curve,
+.fit-empty,
+.fit-warning {
+  border: 1px solid var(--line);
+  background: var(--side);
+  border-radius: 12px;
+  padding: 13px 16px;
+  color: var(--sub);
+  font-size: 12px;
+}
+.fit-stats b {
+  display: block;
+  font-size: 21px;
+  font-weight: 550;
+  color: var(--text);
+  margin-top: 4px;
+}
+.training strong {
+  font-size: 14px;
+  font-weight: 580;
+}
+.fit-filter {
+  margin: 13px 0 9px;
+}
+.fit-filter input,
+.training select {
+  background: var(--side);
+  min-width: 0;
+  padding: 8px 11px;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  margin: 0;
+  max-width: 100%;
+}
+.fit-filter select {
+  max-width: 45%;
+}
+.fit-list {
+  max-height: 32dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  margin: 8px 0 14px;
+  padding: 0 14px;
+}
+.fit-list > div {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 11px 0;
+}
+.fit-list > div + div {
+  border-top: 1px solid var(--line);
+}
+.fit-list input[type="checkbox"] {
+  accent-color: var(--mint);
+  width: 16px;
+  height: 16px;
+  flex: none;
+  cursor: pointer;
+  margin: 2px 0 0;
+  padding: 0;
+}
+.fit-list input:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.fit-example {
+  min-width: 0;
+  flex: 1;
+}
+.fit-example summary span {
+  display: inline-block;
+  max-width: 93%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  vertical-align: top;
+}
+.fit-example summary small {
+  margin: 2px 0 0 15px;
+  color: var(--muted);
+}
+.training summary {
+  cursor: pointer;
+}
+.fit-text {
+  white-space: pre-wrap;
+  background: var(--side);
+  border-radius: 10px;
+  padding: 2px 14px 12px;
+  margin: 9px 0;
+  max-height: 240px;
+  overflow: auto;
+}
+.fit-text b {
+  display: block;
+  color: var(--mint);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 10px 0 3px;
+}
+.fit-controls {
+  margin: 14px 0 10px;
+}
+.fit-controls .new {
+  height: 37px;
+  padding: 0 16px;
+}
+.fit-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 28px 12px;
+  margin: 12px 0;
+}
+.fit-empty svg {
+  color: var(--mint);
+  width: 24px;
+  height: 24px;
+  margin-bottom: 8px;
+}
+.fit-warning {
+  color: #e99378;
+  margin: 10px 0;
+}
+.light .fit-warning {
+  color: #a5371c;
+}
+.fit-notes {
+  margin: 13px 0;
+  color: var(--sub);
+}
+.fit-train {
+  color: var(--mint);
+}
+.fit-validation {
+  color: #a9a4ff;
+}
+.light .fit-validation {
+  color: #6257b9;
+}
+.training .fit-curve svg {
+  width: 100%;
+  height: 100px;
+  display: block;
+  margin: 10px 0 0;
+}
+.fit-curve strong,
+.fit-progress b {
+  margin-right: auto;
+}
+.fit-progress progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--mint);
+}
+.fit-curve table {
+  width: 100%;
+  font-size: 12px;
+  text-align: right;
+  margin-top: 8px;
+}
+.fit-curve th,
+.fit-curve td {
+  padding: 4px 1px;
+  border-bottom: 1px solid var(--edge);
+}
+@media (max-width: 540px) {
+  .training-modal section {
+    padding: 14px;
+  }
+  .fit-stats {
+    gap: 5px;
+  }
+  .fit-stats div {
+    padding: 9px;
+    font-size: 11px;
+  }
+  .fit-stats b {
+    font-size: 17px;
+  }
+  .fit-tabs button:not(.new) {
+    padding-inline: 6px;
+  }
+  .fit-filter {
+    flex-wrap: wrap;
+  }
+  .fit-filter select {
+    max-width: 100%;
+  }
+  .fit-list {
+    padding: 0 8px;
+  }
+  .fit-line {
+    gap: 6px;
+  }
+  .fit-curve {
+    padding: 10px;
+  }
+  .fit-curve table {
+    font-size: 10px;
+  }
+  .fit-controls .new {
+    width: 100%;
+  }
+}
+.fit-filter input {
+  flex: 1;
+}
+.fit-filter select {
+  flex-shrink: 0;
+  min-width: 130px;
+}
+.fit-compare {
+  border: 1px solid var(--edge);
+  background: var(--side);
+  padding: 12px 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+.fit-compare summary {
+  font-weight: 550;
+  color: var(--mint);
+}
+.fit-compare textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 64px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 9px;
+}
+.fit-answers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+.fit-answers .fit-text {
+  background: var(--panel);
+}
+@media (max-width: 540px) {
+  .fit-filter input {
+    flex-basis: 100%;
+  }
+  .fit-filter select {
+    width: 100%;
+  }
+}
+.fit-add {
+  margin-top: 12px;
+}
+.fit-add label {
+  display: block;
+  margin-bottom: 6px;
+}
+.fit-add textarea {
+  display: block;
+  margin-top: 5px;
+}
+.fit-add .fit-line {
+  margin-top: 10px;
+}
+@media (max-width: 540px) {
+  .fit-filter select {
+    flex: 1;
+  }
+}

@@ -1,0 +1,268 @@
+.memory-modal {
+  width: min(540px, 94vw);
+}
+.memory-modal section {
+  padding: 23px;
+}
+.memory small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 410;
+}
+.memory-status {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  justify-content: space-between;
+  padding: 15px 16px;
+  background: var(--side);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+.memory-status small {
+  margin-top: 4px;
+  max-width: 340px;
+}
+.memory-status [role="switch"] {
+  border-radius: 20px;
+  width: 40px;
+  height: 23px;
+  padding: 3px;
+  background: var(--edge);
+  justify-content: start;
+}
+.memory-status [role="switch"][aria-checked="true"] {
+  background: var(--mint);
+  justify-content: end;
+}
+.memory-status [role="switch"]:hover {
+  filter: brightness(1.16);
+}
+.memory-status [role="switch"] span {
+  border-radius: 50%;
+  background: var(--text);
+  width: 17px;
+  height: 17px;
+}
+.memory-status [role="switch"][aria-checked="true"] span {
+  background: var(--ink);
+}
+.memory .switch button {
+  flex: 1;
+  padding: 8px 6px;
+  gap: 6px;
+}
+.memory .switch span {
+  font-size: 11px;
+  opacity: 0.85;
+}
+.memory-toolbar {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+}
+.memory-toolbar label {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  color: var(--muted);
+  min-width: 0;
+}
+.memory-toolbar input {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  color: var(--text);
+  min-width: 0;
+  outline: none;
+  font-size: 14px;
+}
+.memory-toolbar label:focus-within,
+.memory textarea:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 1px;
+}
+.memory svg {
+  width: 16px;
+  height: 16px;
+}
+.memory .new {
+  height: 38px;
+  font-size: 13px;
+  gap: 6px;
+}
+.memory-empty {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 14px;
+  border: 1px dashed var(--edge);
+  padding: 28px 16px;
+  gap: 8px;
+}
+.memory-empty small {
+  max-width: 305px;
+}
+.memory-empty svg {
+  width: 24px;
+  height: 24px;
+  color: var(--mint);
+  margin-bottom: 4px;
+}
+.memory-items {
+  max-height: 38vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.memory-item {
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--side);
+  padding: 8px 14px 14px;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.memory-item small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.memory-item strong {
+  display: block;
+  margin: 3px 0 7px;
+  font-weight: 580;
+}
+.memory-text,
+.memory-item strong {
+  white-space: pre-wrap;
+}
+.memory details {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.memory summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sub);
+  font-size: 13px;
+}
+.memory summary:after {
+  content: "+";
+  margin-left: auto;
+}
+.memory details[open] summary:after {
+  content: "−";
+}
+.memory details small {
+  margin-top: 10px;
+}
+.memory .matching {
+  margin: 15px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.memory .matching button {
+  font-size: 13px;
+  color: var(--mint);
+  margin-top: 6px;
+}
+.memory .matching .good {
+  display: flex;
+  align-items: center;
+  color: var(--mint);
+}
+.memory [role="alert"],
+.confirm button:last-child {
+  color: #ffa2a1;
+}
+.light .memory [role="alert"],
+.light .confirm button:last-child {
+  color: #a82026;
+}
+.memory.editor label,
+.memory.editor h4 {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 560;
+}
+.memory.editor textarea {
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  background: var(--side);
+  padding: 12px;
+  font-weight: 400;
+  margin-top: 7px;
+  min-height: 110px;
+  max-height: 30vh;
+  resize: vertical;
+  font-size: 15px;
+}
+.confirm {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  gap: 3px;
+  font-size: 13px;
+}
+.confirm span {
+  margin-right: auto;
+}
+aside .savings-link {
+  margin-bottom: 0;
+}
+aside .memory-link {
+  margin: 0 0 20px;
+}
+.memory-use {
+  font-size: 12px;
+  color: var(--mint);
+  gap: 5px;
+  padding: 4px 0;
+}
+.memory-use svg {
+  height: 14px;
+  width: 14px;
+}
+@media (max-width: 530px) {
+  .memory-modal section {
+    padding: 16px;
+  }
+  .memory .switch button {
+    font-size: 12px;
+    padding: 8px 3px;
+    gap: 3px;
+  }
+  .memory .switch span {
+    display: none;
+  }
+  .memory-status {
+    padding: 12px;
+    gap: 9px;
+  }
+  .memory-toolbar input,
+  .memory.editor textarea {
+    font-size: 16px;
+  }
+  .memory-toolbar .new {
+    padding: 0 10px;
+  }
+}
+@media (max-height: 620px) {
+  aside {
+    overflow-y: auto;
+  }
+  aside .history {
+    flex-shrink: 0;
+    max-height: 180px;
+  }
+}
